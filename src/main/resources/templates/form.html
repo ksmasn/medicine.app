@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet"
+          th:href="@{/style.css}">
+    <title th:text="${medicine.id == null} ? 薬の追加 : 薬の編集"></title>
+</head>
+<body>
+<h1 th:text="${medicine.id == null} ? 新規登録 : 編集"></h1>
+<form th:action="@{${medicine.id == null} ? '/create' : '/update/' + ${medicine.id}}" th:object="${medicine}" method="post">
+    <div>
+        <label>日付け</label>
+        <input type="date" th:field="*{date}">
+    </div>
+    <div>
+        <label>名前：</label>
+        <input type="text" th:field="*{name}" required>
+    </div>
+    <div>
+        <label>種類：</label>
+        <input type="text" th:field="*{category}" required>
+    </div>
+    <div>
+        <label>用法・用量：</label>
+        <input type="text" th:field="*{dosage}">
+    </div>
+
+    <button type="submit">保存</button>
+</form>
+<a href="/">一覧に戻る</a>
+</body>
+</html>

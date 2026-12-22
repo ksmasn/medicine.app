@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet"
+          th:href="@{/style.css}">
+
+    <meta charset="UTF-8">
+    <title>お薬一覧</title>
+</head>
+<body>
+<h1>お薬管理アプリ</h1>
+<a href="/new">新しいお薬を追加</a>
+<form method="get">
+    <input type="text" name="keyword" placeholder="キーワードを入力">
+    <button type="submit">検索</button>
+</form>
+<table border="1" style="margin-top: 20px;">
+    <thead>
+    <tr>
+        <th>日付</th>
+        <th>名前</th>
+        <th>種類</th>
+        <th>用法・用量</th>
+        <th>服用状況</th>
+        <th>管理</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="medicine : ${medicines}">
+
+        <td th:text="${medicine.date}"></td>
+        <td th:text="${medicine.name}"></td>
+        <td th:text="${medicine.category}"></td>
+        <td th:text="${medicine.dosage}"></td>
+        <td align="center"><form th:action="@{'/update/' + ${medicine.id}}" method="post">
+            <input type="checkbox" th:checked="${medicine.taken}" onchenge="this.form.submit()" />
+        </form>
+        </td>
+        <td>
+            <a th:href="@{'/edit/' + ${medicine.id}}">編集</a>
+            <a th:href="@{'/delete/' + ${medicine.id}}">削除</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
